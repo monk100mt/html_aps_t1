@@ -5,59 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ふたりのおうち在庫＆献立</title>
 <style>
-  :root {
-    --primary: #ff6b35;
-    --line: #06c755;
-    --blue: #2b59c3;
-    --bg: #f5f7fa;
-    --card: #ffffff;
-    --text: #222222;
-    --sub: #666666;
-    --danger-bg: #fff1f0;
-    --danger-border: #ff4d4f;
-    --warn-bg: #fffbe6;
-    --warn-border: #faad14;
-  }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif; }
-  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); max-width: 600px; margin-left: auto; margin-right: auto; padding-bottom: 50px; }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-  h1 { font-size: 18px; margin: 0; }
-  .sub-title { font-size: 11px; color: var(--sub); }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: var(--card); padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #eaeaea; }
-  .stat-num { font-size: 20px; font-weight: bold; }
-  .stat-label { font-size: 11px; color: var(--sub); }
-  .num-danger { color: #ff4d4f; }
-  .tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
-  .tab { flex: 1; padding: 8px 6px; border: 1px solid #ddd; background: #fff; border-radius: 8px; font-size: 12px; font-weight: bold; color: var(--sub); cursor: pointer; white-space: nowrap; }
-  .tab.active { background: #2b2d42; color: #fff; border-color: #2b2d42; }
-  .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 14px; border: 1px solid #eaeaea; }
-  .card-title { font-size: 14px; font-weight: bold; margin: 0 0 10px; }
-  .row { display: flex; gap: 8px; margin-bottom: 8px; }
-  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
-  button { border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: bold; cursor: pointer; }
-  button:active { opacity: 0.75; }
-  .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-  .btn-green { background: #1e7e34; color: #fff; width: 100%; }
-  .btn-blue { background: var(--blue); color: #fff; flex: 1; font-size: 13px; }
-  .btn-line { background: var(--line); color: #fff; width: 100%; margin-top: 8px; }
-  .btn-dark { background: #2b2d42; color: #fff; width: 100%; }
-  .btn-gray { background: #edf2f4; color: #222; width: 100%; margin-top: 8px; }
-  .item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #e5e5e5; border-radius: 10px; margin-bottom: 8px; background: #fff; }
-  .item.danger { background: var(--danger-bg); border-color: var(--danger-border); }
-  .item.warn { background: var(--warn-bg); border-color: var(--warn-border); }
-  .item-left { display: flex; align-items: center; gap: 10px; flex: 1; }
-  .item-left input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
-  .item-name { font-weight: bold; font-size: 14px; }
-  .item-meta { font-size: 11px; color: var(--sub); margin-top: 2px; }
-  .badge { font-size: 10px; padding: 2px 5px; border-radius: 4px; font-weight: bold; margin-left: 4px; }
-  .b-place { background: #eef2ff; color: #3b5bdb; }
-  .b-danger { background: #ff4d4f; color: #fff; }
-  .b-warn { background: #faad14; color: #fff; }
-  .btn-del { background: #f8f9fa; color: #888; border: 1px solid #ddd; padding: 6px 8px; font-size: 12px; }
-  .panel { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; }
-  .hint { font-size: 11px; color: var(--sub); line-height: 1.5; margin-top: 6px; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; display: none; z-index: 99; }
+  :root { --primary:#ff6b35; --line:#06c755; --blue:#2b59c3; --bg:#f5f7fa; --card:#fff; --text:#222; --sub:#666; }
+  * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Meiryo",sans-serif; }
+  body { margin:0; padding:14px; background:var(--bg); color:var(--text); max-width:600px; margin-inline:auto; padding-bottom:50px; }
+  .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  h1 { font-size:18px; margin:0; }
+  .sub-title { font-size:11px; color:var(--sub); }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+  .stat-box { background:var(--card); padding:10px; border-radius:10px; text-align:center; border:1px solid #eaeaea; }
+  .stat-num { font-size:20px; font-weight:bold; }
+  .stat-label { font-size:11px; color:var(--sub); }
+  .num-danger { color:#ff4d4f; }
+  .tabs { display:flex; gap:6px; margin-bottom:12px; overflow-x:auto; }
+  .tab { flex:1; padding:8px 6px; border:1px solid #ddd; background:#fff; border-radius:8px; font-size:12px; font-weight:bold; color:var(--sub); cursor:pointer; white-space:nowrap; }
+  .tab.active { background:#2b2d42; color:#fff; border-color:#2b2d42; }
+  .card { background:var(--card); border-radius:12px; padding:14px; margin-bottom:14px; border:1px solid #eaeaea; }
+  .card-title { font-size:14px; font-weight:bold; margin:0 0 10px; }
+  .row { display:flex; gap:8px; margin-bottom:8px; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; font-size:15px; background:#fff; }
+  button { border:none; border-radius:8px; padding:11px; font-size:14px; font-weight:bold; cursor:pointer; }
+  button:active { opacity:0.75; }
+  .btn-primary { background:var(--primary); color:#fff; width:100%; }
+  .btn-green { background:#1e7e34; color:#fff; width:100%; }
+  .btn-blue { background:var(--blue); color:#fff; flex:1; font-size:13px; }
+  .btn-line { background:var(--line); color:#fff; width:100%; margin-top:8px; }
+  .btn-dark { background:#2b2d42; color:#fff; width:100%; }
+  .btn-gray { background:#edf2f4; color:#222; width:100%; margin-top:8px; }
+  .item { display:flex; align-items:center; justify-content:space-between; padding:10px; border:1px solid #e5e5e5; border-radius:10px; margin-bottom:8px; background:#fff; }
+  .item.danger { background:#fff1f0; border-color:#ff4d4f; }
+  .item.warn { background:#fffbe6; border-color:#faad14; }
+  .item-left { display:flex; align-items:center; gap:10px; flex:1; }
+  .item-left input[type="checkbox"] { width:20px; height:20px; accent-color:var(--primary); flex-shrink:0; }
+  .item-name { font-weight:bold; font-size:14px; }
+  .item-meta { font-size:11px; color:var(--sub); margin-top:2px; }
+  .badge { font-size:10px; padding:2px 5px; border-radius:4px; font-weight:bold; margin-left:4px; }
+  .b-place { background:#eef2ff; color:#3b5bdb; }
+  .b-danger { background:#ff4d4f; color:#fff; }
+  .b-warn { background:#faad14; color:#fff; }
+  .btn-del { background:#f8f9fa; color:#888; border:1px solid #ddd; padding:6px 8px; font-size:12px; }
+  .panel { display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #ddd; }
+  .hint { font-size:11px; color:var(--sub); line-height:1.5; margin-top:6px; }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.85); color:#fff; padding:10px 18px; border-radius:20px; font-size:13px; display:none; z-index:99; }
 </style>
 </head>
 <body>
@@ -67,16 +55,16 @@
     <h1>🍳 ふたりのおうち在庫＆献立</h1>
     <div class="sub-title">冷蔵庫・食品庫＆2人分献立（高速軽量版）</div>
   </div>
-  <button type="button" style="background:#e8f0fe; color:#1967d2; padding:8px 10px; font-size:12px;" onclick="togglePanel('syncPanel')">🔄 LINE共有・同期</button>
+  <button type="button" style="background:#e8f0fe;color:#1967d2;padding:8px 10px;font-size:12px;" onclick="togglePanel('syncPanel')">🔄 LINE共有・同期</button>
 </div>
 
-<div id="syncPanel" class="card panel" style="border: 1px solid #b8d0f8;">
+<div id="syncPanel" class="card panel" style="border:1px solid #b8d0f8;">
   <div class="card-title">🔄 家族・端末間の在庫データ同期</div>
   <div class="row">
     <button type="button" class="btn-blue" onclick="copyShareData()">📤 在庫データをコピー</button>
     <button type="button" class="btn-blue" style="background:#06c755;" onclick="sendStockLine()">💬 LINEで在庫送信</button>
   </div>
-  <textarea id="syncInput" rows="3" placeholder="LINE等で届いた共有データ（OUCHI_DATA:...）をここに貼り付けて「復元」を押してください"></textarea>
+  <textarea id="syncInput" rows="3" placeholder="LINE等で届いた共有データ（OUCHI_DATA:...）をここに貼付"></textarea>
   <div class="row" style="margin-top:6px;">
     <button type="button" class="btn-primary" style="background:#2b59c3;" onclick="importShareData(true)">今の在庫に追加</button>
     <button type="button" class="btn-gray" style="margin-top:0;" onclick="importShareData(false)">上書き復元</button>
@@ -112,7 +100,7 @@
 
 <div id="boxBulk" class="card" style="display:none;">
   <div class="card-title">📊 Excel表・レシートAI解析結果の一括追加</div>
-  <textarea id="bulkText" rows="4" placeholder="【Excelの場合】セルをコピーしてそのまま貼付&#10;【レシートの場合】AIにレシート写真を送り「品名・期限・数量をカンマ区切りで出して」と頼んだ結果を貼付&#10;例：&#10;豚こま肉, 2026-12-11, 200g, 冷蔵庫"></textarea>
+  <textarea id="bulkText" rows="4" placeholder="Excelのセルをコピーして貼付、またはAIレシート解析結果（品名, 期限, 数量, 場所）を貼付"></textarea>
   <button type="button" class="btn-green" style="margin-top:6px;" onclick="addBulkItems()">✅ まとめて在庫に追加する</button>
   <div style="margin-top:8px;">
     <input type="file" id="csvInput" accept=".csv,.txt" style="font-size:13px;" onchange="handleCsvFile(event)">
@@ -120,15 +108,13 @@
 </div>
 
 <div class="tabs">
-  <button type="button" class="tab active" onclick="setFilter('all', this)">すべて</button>
-  <button type="button" class="tab" onclick="setFilter('❄ 冷蔵庫', this)">❄ 冷蔵庫</button>
-  <button type="button" class="tab" onclick="setFilter('🥫 食品庫', this)">🥫 食品庫</button>
-  <button type="button" class="tab" onclick="setFilter('soon', this)">⚠ 期限間近</button>
+  <button type="button" class="tab active" onclick="setFilter('all',this)">すべて</button>
+  <button type="button" class="tab" onclick="setFilter('❄ 冷蔵庫',this)">❄ 冷蔵庫</button>
+  <button type="button" class="tab" onclick="setFilter('🥫 食品庫',this)">🥫 食品庫</button>
+  <button type="button" class="tab" onclick="setFilter('soon',this)">⚠ 期限間近</button>
 </div>
 
-<div class="card">
-  <div id="listContainer"></div>
-</div>
+<div class="card"><div id="listContainer"></div></div>
 
 <div class="card">
   <div class="card-title">🍽 2人分レシピ（3ジャンル×各3品）＆買物リスト</div>
@@ -139,66 +125,120 @@
 </div>
 
 <div id="toast" class="toast">完了しました</div>
-
 <script>
-  const KEY = 'ouchi_stock_fast_v1';
-  let items = [];
-  let currentFilter = 'all';
+const KEY='ouchi_stock_fast_v1';
+let items=[],currentFilter='all';
+try{items=JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){}
+const defDate=new Date();defDate.setDate(defDate.getDate()+3);
+document.getElementById('inExp').value=defDate.toISOString().split('T')[0];
 
-  try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
-
-  const defDate = new Date();
-  defDate.setDate(defDate.getDate() + 3);
-  document.getElementById('inExp').value = defDate.toISOString().split('T')[0];
-
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
-    render();
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.style.display = 'block';
-    setTimeout(() => { t.style.display = 'none'; }, 2500);
-  }
-
-  function togglePanel(id) {
-    const el = document.getElementById(id);
-    el.style.display = el.style.display === 'block' ? 'none' : 'block';
-  }
-
-  function switchInputMode(mode) {
-    document.getElementById('boxManual').style.display = mode === 'manual' ? 'block' : 'none';
-    document.getElementById('boxBulk').style.display = mode === 'bulk' ? 'block' : 'none';
-    document.getElementById('modeManual').classList.toggle('active', mode === 'manual');
-    document.getElementById('modeBulk').classList.toggle('active', mode === 'bulk');
-  }
-
-  function setFilter(f, btn) {
-    currentFilter = f;
-    btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    render();
-  }
-
-  function getDiff(dateStr) {
-    if (!dateStr) return 999;
-    const t1 = new Date(); t1.setHours(0,0,0,0);
-    const t2 = new Date(dateStr);
-    if (isNaN(t2.getTime())) return 999;
-    t2.setHours(0,0,0,0);
-    return Math.round((t2 - t1) / 86400000);
-  }
-
-  function normalizeDate(s) {
-    if (!s) return '';
-    const m = String(s).trim().match(/(\d{4})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})/);
-    if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-    return '';
-  }
-
-  function addManualItem() {
-    const name = document.getElementById('inName').value.trim();
-    if (!name) { alert('品名を入力してください'); return; }
-    const place = document.getElementById('inPlace').value;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}render();}
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
+function togglePanel(id){const el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}
+function switchInputMode(m){
+  document.getElementById('boxManual').style.display=m==='manual'?'block':'none';
+  document.getElementById('boxBulk').style.display=m==='bulk'?'block':'none';
+  document.getElementById('modeManual').classList.toggle('active',m==='manual');
+  document.getElementById('modeBulk').classList.toggle('active',m==='bulk');
+}
+function setFilter(f,btn){
+  currentFilter=f;
+  btn.parentElement.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');render();
+}
+function getDiff(d){
+  if(!d)return 999;
+  const t1=new Date();t1.setHours(0,0,0,0);
+  const t2=new Date(d);if(isNaN(t2.getTime()))return 999;
+  t2.setHours(0,0,0,0);return Math.round((t2-t1)/86400000);
+}
+function normalizeDate(s){
+  if(!s)return'';
+  const m=String(s).trim().match(/(\d{4})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})/);
+  return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:'';
+}
+function addManualItem(){
+  const name=document.getElementById('inName').value.trim();
+  if(!name){alert('品名を入力してください');return;}
+  items.push({
+    id:Date.now()+Math.random(),name,
+    place:document.getElementById('inPlace').value,
+    exp:document.getElementById('inExp').value,
+    qty:document.getElementById('inQty').value.trim()||'1個',
+    shop:document.getElementById('inShop').value.trim(),chk:true
+  });
+  document.getElementById('inName').value='';document.getElementById('inShop').value='';
+  save();showToast(`「${name}」を追加しました`);
+}
+function parseBulkText(txt){
+  const lines=txt.split(/\r?\n/).filter(l=>l.trim());let cnt=0;
+  lines.forEach((line,idx)=>{
+    const cols=line.includes('\t')?line.split('\t'):line.split(',');
+    const name=(cols[0]||'').replace(/^"|"$/g,'').trim();
+    if(!name||(idx===0&&/^(品名|食材|名前)/.test(name)))return;
+    const exp=normalizeDate(cols[1]);
+    const qty=(cols[2]||'').replace(/^"|"$/g,'').trim()||'1個';
+    const place=(cols[3]||'').includes('食品庫')?'🥫 食品庫':'❄ 冷蔵庫';
+    items.push({id:Date.now()+Math.random(),name,place,exp,qty,shop:'',chk:getDiff(exp)<=3});cnt++;
+  });
+  if(cnt>0){save();showToast(`${cnt}件を一括追加しました`);}else{alert('取り込めるデータがありません');}
+}
+function addBulkItems(){
+  const t=document.getElementById('bulkText').value;
+  if(!t.trim()){alert('データを貼り付けてください');return;}
+  parseBulkText(t);document.getElementById('bulkText').value='';
+}
+function handleCsvFile(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=ev=>parseBulkText(ev.target.result);
+  r.readAsText(f,'UTF-8');e.target.value='';
+}
+function toggleChk(id){items=items.map(it=>it.id===id?{...it,chk:!it.chk}:it);save();}
+function delItem(id){items=items.filter(it=>it.id!==id);save();showToast('削除しました');}
+function render(){
+  let soon=0,over=0;
+  items.forEach(it=>{const d=getDiff(it.exp);if(d<0)over++;else if(d<=3)soon++;});
+  document.getElementById('cntAll').textContent=items.length;
+  document.getElementById('cntSoon').textContent=soon;
+  document.getElementById('cntOver').textContent=over;
+  items.sort((a,b)=>(a.exp||'9999-12-31').localeCompare(b.exp||'9999-12-31'));
+  const flt=items.filter(it=>currentFilter==='all'?true:currentFilter==='soon'?getDiff(it.exp)<=3:it.place===currentFilter);
+  const box=document.getElementById('listContainer');
+  if(!flt.length){box.innerHTML='<div class="hint">該当する在庫がありません</div>';return;}
+  box.innerHTML=flt.map(it=>{
+    const d=getDiff(it.exp);let cls='item',bg='';
+    if(d<0){cls+=' danger';bg='<span class="badge b-danger">期限切れ</span>';}
+    else if(d<=3){cls+=' danger';bg=`<span class="badge b-danger">${d===0?'今日まで':'あと'+d+'日'}</span>`;}
+    else if(d<=5){cls+=' warn';bg=`<span class="badge b-warn">あと${d}日</span>`;}
+    return `<div class="${cls}"><label class="item-left"><input type="checkbox" ${it.chk?'checked':''} onchange="toggleChk(${it.id})"><div><div class="item-name">${esc(it.name)} <span class="badge b-place">${it.place}</span>${bg}</div><div class="item-meta">期限:${it.exp||'未設定'} / 数量:${esc(it.qty)} ${it.shop?'/ '+esc(it.shop):''}</div></div></label><button type="button" class="btn-del" onclick="delItem(${it.id})">削除</button></div>`;
+  }).join('');
+}
+function copyShareData(){if(!items.length){alert('在庫がありません');return;}copyStr('OUCHI_DATA:'+JSON.stringify(items),'在庫データをコピーしました');}
+function sendStockLine(){
+  if(!items.length){alert('在庫がありません');return;}
+  const ls=items.map(i=>`・${i.name}（${i.qty} / 期限:${i.exp||'なし'}）`).join('\n');
+  window.open('https://line.me(`【おうち在庫共有】\n${ls}\n\n▼復元用データ\nOUCHI_DATA:${JSON.stringify(items)}`),'_blank');
+}
+function importShareData(isAdd){
+  const raw=document.getElementById('syncInput').value.trim();if(!raw){alert('データを貼り付けてください');return;}
+  try{
+    const idx=raw.indexOf('OUCHI_DATA:');const json=idx!==-1?raw.slice(idx+11).trim():raw;
+    const arr=JSON.parse(json);if(!Array.isArray(arr))throw new Error();
+    items=isAdd?items.concat(arr):arr;save();
+    document.getElementById('syncInput').value='';togglePanel('syncPanel');showToast(`${arr.length}件を復元しました`);
+  }catch(e){alert('データの形式が正しくありません');}
+}
+function makeRecipePrompt(){
+  const sel=items.filter(i=>i.chk);if(!sel.length){alert('使う食材にチェックを入れてください');return;}
+  const ls=sel.map(i=>`・${i.name}（${i.qty} / 期限:${i.exp||'なし'}）`).join('\n');
+  document.getElementById('promptBox').value=`以下の在庫（期限が近いもの優先）を使い、2人分のレシピを3つの方向性で各3品（合計9品）提案してください。\n\n【使う在庫】\n${ls}\n\n【出力ルール】\n① 美味しい（満足メイン）× 3品\n② 簡単クイック調理（10分以内）× 3品\n③ あてにピッタリ（おつまみ）× 3品\n\n最後に【まとめて買物リスト】（買い足す食材・調味料の一覧）を箇条書きで出力してください。`;
+  showToast('依頼文を作成しました');
+}
+function copyPrompt(){const el=document.getElementById('promptBox');if(!el.value)makeRecipePrompt();if(el.value)copyStr(el.value,'依頼文をコピーしました');}
+function sendPromptLine(){const el=document.getElementById('promptBox');if(!el.value)makeRecipePrompt();if(el.value)window.open('https://line.me');}
+function copyStr(s,m){const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');showToast(m);}catch(e){alert('手動でコピーしてください');}document.body.removeChild(t);}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+render();
+</script>
+</body>
+</html>

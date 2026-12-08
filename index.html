@@ -20,8 +20,6 @@
   }
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif; }
   body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); max-width: 600px; margin-left: auto; margin-right: auto; padding-bottom: 50px; }
-  
-  /* ヘッダー・サマリー */
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
   h1 { font-size: 18px; margin: 0; }
   .sub-title { font-size: 11px; color: var(--sub); }
@@ -30,16 +28,11 @@
   .stat-num { font-size: 20px; font-weight: bold; }
   .stat-label { font-size: 11px; color: var(--sub); }
   .num-danger { color: #ff4d4f; }
-
-  /* タブ・カード */
   .tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
   .tab { flex: 1; padding: 8px 6px; border: 1px solid #ddd; background: #fff; border-radius: 8px; font-size: 12px; font-weight: bold; color: var(--sub); cursor: pointer; white-space: nowrap; }
   .tab.active { background: #2b2d42; color: #fff; border-color: #2b2d42; }
-
   .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 14px; border: 1px solid #eaeaea; }
   .card-title { font-size: 14px; font-weight: bold; margin: 0 0 10px; }
-
-  /* フォーム */
   .row { display: flex; gap: 8px; margin-bottom: 8px; }
   input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
   button { border: none; border-radius: 8px; padding: 11px; font-size: 14px; font-weight: bold; cursor: pointer; }
@@ -50,8 +43,6 @@
   .btn-line { background: var(--line); color: #fff; width: 100%; margin-top: 8px; }
   .btn-dark { background: #2b2d42; color: #fff; width: 100%; }
   .btn-gray { background: #edf2f4; color: #222; width: 100%; margin-top: 8px; }
-
-  /* リストアイテム */
   .item { display: flex; align-items: center; justify-content: space-between; padding: 10px; border: 1px solid #e5e5e5; border-radius: 10px; margin-bottom: 8px; background: #fff; }
   .item.danger { background: var(--danger-bg); border-color: var(--danger-border); }
   .item.warn { background: var(--warn-bg); border-color: var(--warn-border); }
@@ -64,7 +55,6 @@
   .b-danger { background: #ff4d4f; color: #fff; }
   .b-warn { background: #faad14; color: #fff; }
   .btn-del { background: #f8f9fa; color: #888; border: 1px solid #ddd; padding: 6px 8px; font-size: 12px; }
-
   .panel { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ddd; }
   .hint { font-size: 11px; color: var(--sub); line-height: 1.5; margin-top: 6px; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; display: none; z-index: 99; }
@@ -80,7 +70,6 @@
   <button type="button" style="background:#e8f0fe; color:#1967d2; padding:8px 10px; font-size:12px;" onclick="togglePanel('syncPanel')">🔄 LINE共有・同期</button>
 </div>
 
-<!-- LINE共有・同期パネル -->
 <div id="syncPanel" class="card panel" style="border: 1px solid #b8d0f8;">
   <div class="card-title">🔄 家族・端末間の在庫データ同期</div>
   <div class="row">
@@ -94,20 +83,17 @@
   </div>
 </div>
 
-<!-- サマリー -->
 <div class="stats">
   <div class="stat-box"><div class="stat-num" id="cntAll">0</div><div class="stat-label">全在庫</div></div>
   <div class="stat-box"><div class="stat-num num-danger" id="cntSoon">0</div><div class="stat-label">期限3日以内</div></div>
   <div class="stat-box"><div class="stat-num num-danger" id="cntOver">0</div><div class="stat-label">期限切れ</div></div>
 </div>
 
-<!-- モード切替タブ -->
 <div class="tabs">
   <button type="button" class="tab active" id="modeManual" onclick="switchInputMode('manual')">✏️ 1品ずつ入力</button>
   <button type="button" class="tab" id="modeBulk" onclick="switchInputMode('bulk')">📊 Excel / AIレシート貼付</button>
 </div>
 
-<!-- 1品ずつ入力フォーム -->
 <div id="boxManual" class="card">
   <div class="row">
     <input type="text" id="inName" placeholder="品名 *（例：豚こま肉）" style="flex:2;">
@@ -124,17 +110,15 @@
   <button type="button" class="btn-primary" onclick="addManualItem()">＋ 在庫に追加する</button>
 </div>
 
-<!-- Excel / レシートAI読込一括入力 -->
 <div id="boxBulk" class="card" style="display:none;">
   <div class="card-title">📊 Excel表・レシートAI解析結果の一括追加</div>
-  <textarea id="bulkText" rows="4" placeholder="【Excelの場合】セルをコピーしてそのまま貼付&#10;【レシートの場合】ChatGPTやGeminiにレシート写真を送り「品名・期限・数量をカンマ区切りで出して」と頼んだ結果を貼付&#10;例：&#10;豚こま肉, 2026-12-11, 200g, 冷蔵庫&#10;玉ねぎ, 2026-12-20, 3個, 食品庫"></textarea>
+  <textarea id="bulkText" rows="4" placeholder="【Excelの場合】セルをコピーしてそのまま貼付&#10;【レシートの場合】AIにレシート写真を送り「品名・期限・数量をカンマ区切りで出して」と頼んだ結果を貼付&#10;例：&#10;豚こま肉, 2026-12-11, 200g, 冷蔵庫"></textarea>
   <button type="button" class="btn-green" style="margin-top:6px;" onclick="addBulkItems()">✅ まとめて在庫に追加する</button>
   <div style="margin-top:8px;">
     <input type="file" id="csvInput" accept=".csv,.txt" style="font-size:13px;" onchange="handleCsvFile(event)">
   </div>
 </div>
 
-<!-- フィルター＆在庫一覧 -->
 <div class="tabs">
   <button type="button" class="tab active" onclick="setFilter('all', this)">すべて</button>
   <button type="button" class="tab" onclick="setFilter('❄ 冷蔵庫', this)">❄ 冷蔵庫</button>
@@ -146,7 +130,6 @@
   <div id="listContainer"></div>
 </div>
 
-<!-- 2人分献立＆買物リスト生成 -->
 <div class="card">
   <div class="card-title">🍽 2人分レシピ（3ジャンル×各3品）＆買物リスト</div>
   <button type="button" class="btn-dark" onclick="makeRecipePrompt()">✨ チェックした食材で献立依頼文を作成</button>
@@ -162,10 +145,7 @@
   let items = [];
   let currentFilter = 'all';
 
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved) items = JSON.parse(saved);
-  } catch (e) {}
+  try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
 
   const defDate = new Date();
   defDate.setDate(defDate.getDate() + 3);
@@ -191,8 +171,8 @@
   function switchInputMode(mode) {
     document.getElementById('boxManual').style.display = mode === 'manual' ? 'block' : 'none';
     document.getElementById('boxBulk').style.display = mode === 'bulk' ? 'block' : 'none';
-    document.getElementById('modeManual').className = mode === 'manual' ? 'tab active' : 'tab';
-    document.getElementById('modeBulk').className = mode === 'bulk' ? 'tab active' : 'tab';
+    document.getElementById('modeManual').classList.toggle('active', mode === 'manual');
+    document.getElementById('modeBulk').classList.toggle('active', mode === 'bulk');
   }
 
   function setFilter(f, btn) {
@@ -204,13 +184,21 @@
 
   function getDiff(dateStr) {
     if (!dateStr) return 999;
-    const today = new Date(); today.setHours(0,0,0,0);
-    const target = new Date(dateStr);
-    if (isNaN(target.getTime())) return 999;
-    target.setHours(0,0,0,0);
-    return Math.round((target - today) / 86400000);
+    const t1 = new Date(); t1.setHours(0,0,0,0);
+    const t2 = new Date(dateStr);
+    if (isNaN(t2.getTime())) return 999;
+    t2.setHours(0,0,0,0);
+    return Math.round((t2 - t1) / 86400000);
   }
 
-  function normalizeDate(str) {
-    if (!str) return '';
-    const m = String(str).trim().match(/(\d{4})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})/);
+  function normalizeDate(s) {
+    if (!s) return '';
+    const m = String(s).trim().match(/(\d{4})[\/\-\.年](\d{1,2})[\/\-\.月](\d{1,2})/);
+    if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    return '';
+  }
+
+  function addManualItem() {
+    const name = document.getElementById('inName').value.trim();
+    if (!name) { alert('品名を入力してください'); return; }
+    const place = document.getElementById('inPlace').value;

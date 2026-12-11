@@ -210,7 +210,7 @@ try{
  let ac;if(RECAPTCHA_SITE_KEY)ac=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
  window.FBdiag=async()=>{let r='key:'+RECAPTCHA_SITE_KEY.slice(0,6)+' ';try{await getToken(ac,true);r+='AppCheck:OK'}catch(e){r+='AppCheck:NG '+String(e.code||e.message).slice(0,60)}return r};
  const model=getGenerativeModel(getAI(app,{backend:new GoogleAIBackend()}),{model:AI_MODEL,generationConfig:{responseMimeType:"application/json"}});
- window.FBai={json:async p=>{if(ac)await getToken(ac);return JSON.parse((await model.generateContent(p)).response.text())}};
+ window.FBai={json:async p=>JSON.parse((await model.generateContent(p)).response.text())};
 }catch(e){console.error(e)}
 let unsub=null;
 const view=h=>{$('#nav').style.display='none';$('#lo').hidden=true;$('#app').innerHTML=h};

@@ -174,7 +174,7 @@ async function suggest(m,again){
  try{
   const r=await s.json(`冷蔵庫の在庫: ${inv}\n賞味期限が近いものを優先して使い、「${mood}」家庭料理を3つ提案してください。${S.sv}人分の分量にし、在庫にある食材は在庫と同じ単位で書いてください。${S.nt?'追加の希望：'+S.nt+'。':''}${S.seen.length?'次の料理とは別のものにしてください：'+S.seen.join('、')+'。':''}塩・油・醤油などの基本調味料は在庫に無くても持っている前提で材料に含めないでください。JSON配列のみで返答（前置き・コードフェンス不要）。形式: [{"title":"料理名","time":"調理時間","point":"一言ポイント","ingredients":[{"name":"食材名","qty":数量(数値),"unit":"単位"}],"steps":["手順1","手順2"]}]`,{modelTier:'default',cache:false});
   S.recipes=Array.isArray(r)?r:(Object.values(r||{}).find(Array.isArray)||[]);S.recipes.forEach(x=>S.seen.push(x.title));S.seen=S.seen.slice(-9);
- }catch(e){console.error(e);toast('提案に失敗しました：'+String(e.code||e.message||e).slice(0,120))}
+ }catch(e){console.error(e);toast('提案に失敗しました：'+String(e.message||e.code||e).slice(0,220))}
  S.busy=false;render();
 }
 function pick(i){

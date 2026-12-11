@@ -204,7 +204,7 @@ const app=initializeApp({apiKey:"AIzaSyCXvm_cRC7_MSrH4Z_cSaCNOQRkyFDKT50",authDo
 const auth=getAuth(app),db=getFirestore(app),ref=doc(db,'households','main');
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app-check.js";
 import {getAI,getGenerativeModel,GoogleAIBackend} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-ai.js";
-const RECAPTCHA_SITE_KEY="6Le3-UMuAAAAAJbtcneiXBtFH55dFujdi0d8RJpH"; // App Checkで発行したreCAPTCHAのサイトキーを入れる
+const RECAPTCHA_SITE_KEY="6LeLwEQuAAAAAJopPp6nQFZuIj_duZEOLjWYpKph"; // App Checkで発行したreCAPTCHAのサイトキーを入れる
 const AI_MODEL="gemini-3-flash-preview"; // 使えない場合は公式のモデル一覧で確認して変更
 try{
  if(RECAPTCHA_SITE_KEY)initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),isTokenAutoRefreshEnabled:true});
